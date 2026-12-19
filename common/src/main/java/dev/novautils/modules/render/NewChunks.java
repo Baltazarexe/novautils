@@ -39,7 +39,9 @@ import java.util.Set;
  *   a leftover "plains" entry in each section's biome palette - the value the palette starts with
  *   before the real biomes are filled in. Once the server has saved the chunk and loaded it again,
  *   the palette is rebuilt from the biomes really there and the leftover is gone. Leftover = NEW
- *   (red), none = OLD (green).</li>
+ *   (red), none = OLD (green). From MC 26.4 the palette starts at a real biome and is sized for
+ *   every biome around the section, so the leftover is rarer and a palette wider than its
+ *   biomes need also means NEW; a tight one no longer means OLD.</li>
  *   <li><b>Liquids</b> (where the palette can't tell, e.g. a plains-only chunk): when a chunk is
  *   generated its water and lava start flowing right away, so the server streams "liquid changed"
  *   updates for it: NEW. A chunk that arrives already containing flowing liquid: OLD.</li>
@@ -139,36 +141,57 @@ public class NewChunks extends Module {
      * 1 = new, 2 = old, 0 = can't tell, from the biome palettes (see the class comment). A section
      * whose palette lists more biomes than its cells use still has the generation leftover.
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     static int paletteVerdict(LevelChunk chunk) {
         int fresh = 0, reloaded = 0;
         for (LevelChunkSection s : chunk.getSections()) {
             if (s == null || !(s.getBiomes() instanceof PalettedContainer<?> pc)) continue;
-            int size = paletteSize(pc);
-            if (size <= 0) continue;
             Set<Holder<Biome>> used = new HashSet<>();
-            boolean plains = false;
-            for (int x = 0; x < 4; x++) for (int y = 0; y < 4; y++) for (int z = 0; z < 4; z++) {
-                Holder<Biome> b = s.getNoiseBiome(x, y, z);
+            int[] cells = {0};
+            ((PalettedContainer) pc).count((PalettedContainer.CountConsumer<Holder<Biome>>) (b, n) -> {
                 used.add(b);
-                if (b.is(Biomes.PLAINS)) plains = true;
+                cells[0] += n;
+            });
+            // Up to 26.3 a section holds 4x4x4 biome cells; from 26.4 one per block (16x16x16).
+            boolean perBlock = cells[0] > 64;
+            int[] palette = paletteSize(pc, perBlock ? 8 : 3);
+            if (palette == null) continue;
+            int size = palette[0], bits = palette[1];
+            boolean plains = false;
+            for (Holder<Biome> b : used) if (b.is(Biomes.PLAINS)) plains = true;
+            if (size > used.size()) {
+                fresh++;
+            } else if (perBlock) {
+                // 26.4 starts the palette at a biome the section really has and sizes it for every
+                // biome nearby, so the leftover entry is rarer; storage wider than the palette needs
+                // gives a fresh section away too. A tight palette proves nothing here: a fresh
+                // section with no biome edge nearby looks just like a reloaded one.
+                if (bits > ceilLog2(size)) fresh++;
+            } else if (!plains) {
+                reloaded++; // a real plains section looks the same either way
             }
-            if (size > used.size()) fresh++;
-            else if (!plains) reloaded++; // a real plains section looks the same either way
         }
         return fresh > 0 ? 1 : reloaded > 0 ? 2 : 0;
     }
 
-    /** Entries in a biome palette, read the way the server sent it; -1 when it has no palette of its own. */
-    private static int paletteSize(PalettedContainer<?> pc) {
+    private static int ceilLog2(int n) {
+        return n <= 1 ? 0 : 32 - Integer.numberOfLeadingZeros(n - 1);
+    }
+
+    /**
+     * {entries, bits per cell} of a biome palette, read the way the server sent it; null when it
+     * has no palette of its own (global, more than {@code maxPaletteBits} bits).
+     */
+    private static int[] paletteSize(PalettedContainer<?> pc, int maxPaletteBits) {
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
         try {
             pc.write(buf);
             int bits = buf.readByte();
-            if (bits == 0) return 1;
-            if (bits > 3) return -1; // global palette: nothing left over to see
-            return buf.readVarInt();
+            if (bits == 0) return new int[]{1, 0};
+            if (bits > maxPaletteBits) return null; // global palette: nothing left over to see
+            return new int[]{buf.readVarInt(), bits};
         } catch (Throwable t) {
-            return -1;
+            return null;
         } finally {
             buf.release();
         }

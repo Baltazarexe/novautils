@@ -4,7 +4,6 @@ import dev.novautils.gui.Toasts;
 import dev.novautils.modules.Category;
 import dev.novautils.modules.Module;
 import dev.novautils.settings.Setting;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -59,7 +58,7 @@ public class DurabilityAlert extends Module {
         warned.put(slot, stack.copy());
         int uses = stack.getMaxDamage() - stack.getDamageValue();
         Toasts.push(stack.getHoverName().getString() + " low: " + uses + " uses left", 0xFFFF7A4A);
-        if (sound.get()) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ITEM_BREAK.value(), 1.4f, 0.6f));
+        if (sound.get()) mc.getSoundManager().play(dev.novautils.utils.VanillaCompat.uiSound(SoundEvents.ITEM_BREAK, 1.4f, 0.6f));
     }
 
     @Override

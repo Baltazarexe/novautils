@@ -59,7 +59,7 @@ public class FriendsModule extends Module {
                 Toasts.push(friend ? name + " added as friend" : name + " removed from friends",
                     friend ? 0xFF55FFFF : 0xFF8A8A9A);
                 if (chat.get()) mc.player.sendSystemMessage(net.minecraft.network.chat.Component.literal(friend ? "\u00A7b" + name + " \u00A77is now your friend" : "\u00A77" + name + " is no longer your friend"));
-                mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value(), friend ? 1.6f : 0.8f));
+                mc.getSoundManager().play(dev.novautils.utils.VanillaCompat.uiSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING, friend ? 1.6f : 0.8f));
             }
         }
         wasDown = down;

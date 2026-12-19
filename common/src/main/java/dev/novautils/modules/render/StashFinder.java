@@ -129,7 +129,7 @@ public class StashFinder extends Module {
         BlockPos p = BlockPos.containing(s.center());
         if (alert.get()) {
             Toasts.push("Stash at " + p.getX() + " " + p.getY() + " " + p.getZ() + ": " + summary(s), color.get() | 0xFF000000);
-            mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 1.4f));
+            mc.getSoundManager().play(dev.novautils.utils.VanillaCompat.uiSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL, 1.4f));
         }
         if (!log.get()) return;
         Path file = Storage.configDir().resolve("novautils_stashes.csv");

@@ -373,7 +373,7 @@ public class Search extends Module {
             if (known.add(key) && primed && alert.get() && h.kind().shown().get() && alerted.add(h.kind())) {
                 BlockPos p = h.pos();
                 dev.novautils.gui.Toasts.push("Found " + names.get(h.kind()) + " at " + p.getX() + " " + p.getY() + " " + p.getZ(), h.kind().color().get() | 0xFF000000);
-                mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 1.5f));
+                mc.getSoundManager().play(dev.novautils.utils.VanillaCompat.uiSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL, 1.5f));
             }
         }
         if (hits.isEmpty()) found.remove(cp.pack());

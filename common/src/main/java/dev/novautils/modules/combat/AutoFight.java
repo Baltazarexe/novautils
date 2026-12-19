@@ -214,9 +214,9 @@ public class AutoFight extends Module {
         // distance to the closest point of the hitbox, like the server measures it
         Vec3 eyes = mc.player.getEyePosition();
         var box = e.getBoundingBox();
-        double cx = Mth.clamp(eyes.x, box.minX, box.maxX);
-        double cy = Mth.clamp(eyes.y, box.minY, box.maxY);
-        double cz = Mth.clamp(eyes.z, box.minZ, box.maxZ);
+        double cx = dev.novautils.utils.VanillaCompat.clamp(eyes.x, box.minX, box.maxX);
+        double cy = dev.novautils.utils.VanillaCompat.clamp(eyes.y, box.minY, box.maxY);
+        double cz = dev.novautils.utils.VanillaCompat.clamp(eyes.z, box.minZ, box.maxZ);
         return eyes.distanceToSqr(cx, cy, cz) <= range.get() * range.get();
     }
 
@@ -268,8 +268,8 @@ public class AutoFight extends Module {
             // aim at the closest point to the eyes within the hitbox's middle, not just the feet
             var box = t.getBoundingBox();
             Vec3 eyes = mc.player.getEyePosition();
-            Vec3 aim = new Vec3(Mth.clamp(eyes.x, box.minX, box.maxX),
-                Mth.clamp(eyes.y, box.minY + 0.1, box.maxY - 0.1), Mth.clamp(eyes.z, box.minZ, box.maxZ));
+            Vec3 aim = new Vec3(dev.novautils.utils.VanillaCompat.clamp(eyes.x, box.minX, box.maxX),
+                dev.novautils.utils.VanillaCompat.clamp(eyes.y, box.minY + 0.1, box.maxY - 0.1), dev.novautils.utils.VanillaCompat.clamp(eyes.z, box.minZ, box.maxZ));
             Rotations.rotate(aim, hit);
         } else {
             hit.run();

@@ -5,7 +5,6 @@ import dev.novautils.modules.Category;
 import dev.novautils.modules.Module;
 import dev.novautils.settings.Setting;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
@@ -110,7 +109,7 @@ public class Notifier extends Module {
                 if (primed && !inView.contains(p.getUUID())) {
                     boolean friend = dev.novautils.utils.Friends.isFriend(p);
                     alert((friend ? "Friend " : "") + p.getName().getString() + " entered visual range", friend ? 0xFF55FFFF : 0xFFFF5555);
-                    if (sound.get()) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.6f));
+                    if (sound.get()) mc.getSoundManager().play(dev.novautils.utils.VanillaCompat.uiSound(SoundEvents.NOTE_BLOCK_PLING, 1.6f));
                 }
             }
             for (UUID id : inView) {

@@ -17,6 +17,7 @@ Grab the jar for your loader and Minecraft version from the
 
 | Minecraft | Fabric | NeoForge | Forge |
 |---|---|---|---|
+| 26.4.1 | `novautils-fabric-0.3.1-mc26.4.1.jar` | | |
 | 26.3 | `novautils-fabric-0.3.1-mc26.3.jar` | `novautils-neoforge-0.3.1-mc26.3.jar` | |
 | 26.2 | `novautils-fabric-0.3.1-mc26.2.jar` | | |
 | 26.1.2 | `novautils-fabric-0.3.1-mc26.1.2.jar` | `novautils-neoforge-0.3.1-mc26.1.2.jar` | |
@@ -118,7 +119,7 @@ Type them in chat; they never reach the server. `.help` lists them.
 | FallPredict | Where you'll land and how much fall damage it will do. |
 | ChunkBorders | Chunk outlines and slime chunks. |
 | Trajectories | Where pearls, arrows and potions will land. |
-| NewChunks | New vs already-loaded chunks (find trails), in the Overworld, the Nether and the End: freshly generated chunks still carry a leftover entry in their biome palette that a saved-and-reloaded chunk does not; flowing liquid is the fallback. Each region is one shape: a soft tint plus a low border wall only where it ends, readable from any angle; a chunk map on the HUD shows new and old chunks around you: it scrolls smoothly, keeps the trail you passed beyond your render distance (`map-range`), can turn with your view (`map-rotate`) and shows nearby players as dots (friends in green). |
+| NewChunks | New vs already-loaded chunks (find trails), in the Overworld, the Nether and the End: freshly generated chunks still carry a leftover entry in their biome palette that a saved-and-reloaded chunk does not (on 26.4.1 only chunks near a biome edge still show it); flowing liquid is the fallback. Each region is one shape: a soft tint plus a low border wall only where it ends, readable from any angle; a chunk map on the HUD shows new and old chunks around you: it scrolls smoothly, keeps the trail you passed beyond your render distance (`map-range`), can turn with your view (`map-rotate`) and shows nearby players as dots (friends in green). |
 | LightOverlay | Where mobs can spawn, and the best spots for torches. |
 | Freecam | Fly the camera freely while your body stays put. |
 | Zoom | Zoom in, scroll to zoom further. |
@@ -200,13 +201,13 @@ on servers with anti-cheat; use them where they're allowed.
 Needs JDK 25 (the 26.x builds) and JDK 21 (the 1.20.1 build compiles with it for Java 17).
 
 ```
-./gradlew :fabric:build :fabric261:build :fabric262:build :neoforge:build :neoforge261:build :neoforge1211:build :forge1201:build
+./gradlew :fabric:build :fabric261:build :fabric262:build :fabric264:build :neoforge:build :neoforge261:build :neoforge1211:build :forge1201:build
 ```
 
 - `common/` holds the code shared by the 26.x Fabric and NeoForge builds.
 - `forge1201/` is the Forge 1.20.1 port, with its own source tree.
 - In-game tests: `./gradlew :fabric:runClientGameTest` (26.3), `:fabric261:runClientGameTest`
-  (26.1.2, add `-PwithSodium` for Sodium + Iris), `:fabric262:runClientGameTest` (26.2), `:forge1201:runSelftest` (1.20.1, add
+  (26.1.2, add `-PwithSodium` for Sodium + Iris), `:fabric262:runClientGameTest` (26.2), `:fabric264:runClientGameTest` (26.4.1), `:forge1201:runSelftest` (1.20.1, add
   `-PwithEmbeddium` for Embeddium + Oculus), `:neoforge1211:runSelftest` (1.21.1, `-PwithSodium` for Sodium).
 
 ## Contact

@@ -320,7 +320,7 @@ public class BaseFinder extends Module {
         String summary = summary(d);
         if (alert.get()) {
             Toasts.push("Discovery at " + p.getX() + " " + p.getY() + " " + p.getZ() + ": " + summary, Theme.accent());
-            mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value(), 1.2f));
+            mc.getSoundManager().play(dev.novautils.utils.VanillaCompat.uiSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME, 1.2f));
         }
         if (log.get()) {
             Path file = Storage.configDir().resolve("novautils_bases.csv");

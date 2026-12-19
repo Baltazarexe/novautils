@@ -5,7 +5,6 @@ import dev.novautils.modules.Module;
 import dev.novautils.modules.ModuleManager;
 import dev.novautils.settings.Setting;
 import dev.novautils.utils.PlatformCompat;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -58,7 +57,7 @@ public class Freecam extends Module {
     /** Entity.turn on the local player while active: the mouse turns the camera instead. */
     public void turn(double dx, double dy) {
         yaw += (float) dx * 0.15f;
-        pitch = Mth.clamp(pitch + (float) dy * 0.15f, -90f, 90f);
+        pitch = dev.novautils.utils.VanillaCompat.clamp(pitch + (float) dy * 0.15f, -90f, 90f);
     }
 
     public float yaw() {

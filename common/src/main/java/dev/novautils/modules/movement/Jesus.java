@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
@@ -45,7 +44,7 @@ public class Jesus extends Module {
         if (p.isInWater() || p.isInLava()) return null;
 
         FluidState fluid = state.getFluidState();
-        if (fluid.is(Fluids.LAVA) || fluid.is(Fluids.FLOWING_LAVA)) {
+        if (fluid.is(net.minecraft.tags.FluidTags.LAVA)) {
             if (!lava.get()) return null;
         }
         // only the surface layer, never a floor in the middle of a waterfall or deep water

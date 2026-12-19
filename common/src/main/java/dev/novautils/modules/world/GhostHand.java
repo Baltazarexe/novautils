@@ -187,7 +187,7 @@ public class GhostHand extends Module {
             double d = hit.get().distanceTo(eye);
             if (best != null && d >= best.distance()) continue;
             Vec3 p = hit.get();
-            Vec3 onBlock = new Vec3(Mth.clamp(p.x, pos.getX(), pos.getX() + 1), Mth.clamp(p.y, pos.getY(), pos.getY() + 1), Mth.clamp(p.z, pos.getZ(), pos.getZ() + 1));
+            Vec3 onBlock = new Vec3(dev.novautils.utils.VanillaCompat.clamp(p.x, pos.getX(), pos.getX() + 1), dev.novautils.utils.VanillaCompat.clamp(p.y, pos.getY(), pos.getY() + 1), dev.novautils.utils.VanillaCompat.clamp(p.z, pos.getZ(), pos.getZ() + 1));
             best = new Target(aimAt(pos, onBlock, eye), null, d, true);
         }
         return best;

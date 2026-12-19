@@ -75,7 +75,7 @@ public class ShulkerPeek extends Module {
 
         int bg = 0xF0141519;
         if (tint.get() && stack.getItem() instanceof BlockItem b && b.getBlock() instanceof ShulkerBoxBlock box && box.getColor() != null) {
-            bg = Theme.mix(bg, 0xF0000000 | (box.getColor().getTextureDiffuseColor() & 0xFFFFFF), 0.28f);
+            bg = Theme.mix(bg, 0xF0000000 | (dev.novautils.utils.VanillaCompat.dyeRgb(box.getColor()) & 0xFFFFFF), 0.28f);
         }
 
         g.nextStratum();

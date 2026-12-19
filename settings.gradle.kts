@@ -38,4 +38,6 @@ include("fabric261")
 // so it has its own full source tree, ported from common/.
 include("forge1201")
 include("fabric262")
+// Fabric for MC 26.4.1 (same common code as the 26.3 build).
+include("fabric264")
 include("neoforge1211")

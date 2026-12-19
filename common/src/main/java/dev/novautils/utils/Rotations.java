@@ -25,7 +25,7 @@ public final class Rotations {
     /** Face (yaw, pitch) on the server, then run {@code then}. Replaces any request not sent yet. */
     public static void rotate(float yaw, float pitch, Runnable then) {
         Rotations.yaw = yaw;
-        Rotations.pitch = Mth.clamp(pitch, -90f, 90f);
+        Rotations.pitch = dev.novautils.utils.VanillaCompat.clamp(pitch, -90f, 90f);
         Rotations.action = then;
         pending = true;
         waited = 0;

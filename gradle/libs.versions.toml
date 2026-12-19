@@ -4,26 +4,32 @@ minecraft = "26.3"
 
 # Fabric (https://fabricmc.net/develop)
 fabric-loader = "0.19.5"
+fabric-loader264 = "0.20.1"
 fabric-api = "0.161.0+26.3"
 fabric-api261 = "0.155.3+26.1.2"
 fabric-api262 = "0.154.2+26.2"
-loom = "1.17-SNAPSHOT"
+fabric-api264 = "0.170.0+26.4.1"
+loom = "1.20.2"
 
 # NeoForge (https://projects.neoforged.net/neoforged/neoforge)
 neoforge = "26.3.0.23-beta"
 neoforge261 = "26.1.2.109"
 minecraft261 = "26.1.2"
 minecraft262 = "26.2"
+minecraft264 = "26.4.1"
 moddev = "2.0.147"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-loader264 = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader264" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 fabric-api261 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api261" }
 fabric-api262 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api262" }
+fabric-api264 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api264" }
 minecraft261 = { module = "com.mojang:minecraft", version.ref = "minecraft261" }
 minecraft262 = { module = "com.mojang:minecraft", version.ref = "minecraft262" }
+minecraft264 = { module = "com.mojang:minecraft", version.ref = "minecraft264" }
 
 [plugins]
 fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "loom" }
